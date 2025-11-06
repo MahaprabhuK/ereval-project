@@ -20,12 +20,12 @@ button.primary{background:var(--accent);color:#fff;padding:8px 12px;border-radiu
 button.primary:disabled{opacity:.6;cursor:not-allowed}
 .toggles{display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:14px}
 .info .status{margin-top:8px;color:var(--muted)}
-.results{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 20px rgba(12,24,60,0.06);margin-top:6px}
+.results{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 20px rgba(12,24,60,0.06);margin-top:6px;overflow:auto;max-height:72vh}
 .results h3{margin-top:0}
-.results ul{padding-left:18px;margin:8px 0;max-height:320px;overflow:auto}
+.results ul{padding-left:0;margin:8px 0;max-height:320px;overflow:auto}
 .results li{margin-bottom:8px}
 .muted{color:var(--muted);font-size:13px}
-.canvasWrap{background:var(--card);flex:1;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(12,24,60,0.06);position:relative;overflow:hidden}
+.canvasWrap{background:var(--card);flex:1;border-radius:10px;padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(12,24,60,0.06);position:relative;overflow:hidden;min-height:520px}
 .placeholder{color:var(--muted);padding:40px}
 
 /* Legend box */
@@ -38,11 +38,18 @@ button.primary:disabled{opacity:.6;cursor:not-allowed}
 
 /* Suggestions list items styling */
 .suggestions-list{list-style:none;padding-left:0;margin-top:6px}
-.suggestion-item{padding:8px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.suggestion-item{padding:8px;border-radius:8px;cursor:pointer;border:1px solid transparent;background:transparent}
 .suggestion-item:hover{background:#f4f6fb}
 .suggestion-item.selected{background:#fff4e6;border-color:#ffd8a8}
+.suggest-top{display:flex;justify-content:space-between;align-items:center}
+.suggest-actions{display:flex;gap:6px}
+button.tiny{padding:6px 8px;border-radius:6px;border:none;cursor:pointer;font-size:13px}
+button.tiny.accept{background:#36b37e;color:white}
+button.tiny.reject{background:#e85c5c;color:white}
+.suggestion-item.accepted{border-color:#b6f0d2;background:linear-gradient(90deg,#f7fffb,#eaffef)}
+.suggestion-item.rejected{opacity:0.6}
 .suggest-title{font-weight:600}
-.suggest-body{margin-top:4px;font-size:13px}
+.suggest-body{margin-top:6px;font-size:13px}
 .small{font-size:12px}
 
 /* Weak nodes list */
@@ -53,6 +60,13 @@ button.primary:disabled{opacity:.6;cursor:not-allowed}
 .help-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;z-index:9999}
 .help-modal{background:#fff;padding:18px;border-radius:10px;width:540px;box-shadow:0 8px 40px rgba(12,24,60,0.3)}
 .help-modal h3{margin-top:0}
+
+/* Button tweaks for apply overlay */
+.primary { transition: transform .06s ease, box-shadow .06s ease; }
+.primary:active { transform: translateY(1px); }
+@media (max-width: 700px) {
+  .results .primary{ width: 100%; }
+}
 
 /* small responsive */
 @media (max-width:1000px){
